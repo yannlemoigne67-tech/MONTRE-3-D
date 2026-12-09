@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Madrina — Restaurant Italien à Nouasseur, Casablanca</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
+  <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
+
+  <div class="loader" id="loader">
+    <div class="loader-inner">
+      <img src="logo.png" alt="La Madrina Restaurant" class="loader-logo" onerror="this.style.display='none'" />
+      <span class="brand-mark">LA MADRINA</span>
+      <p>Préparation de l'expérience…</p>
+    </div>
+  </div>
+
+  <header class="site-header liquid-glass" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#" class="logo">
+        <img src="logo.png" alt="La Madrina" class="logo-img" onerror="this.style.display='none'" />
+        <span>La Madrina</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Navigation principale">
+        <a href="#scroll-experience">Expérience</a>
+        <a href="#menu-section">La Carte</a>
+        <a href="#reviews-section">Avis</a>
+        <a href="#faq-section">FAQ</a>
+        <a href="#contact-section">Infos &amp; Réserver</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn-icon liquid-glass" id="themeToggle" aria-label="Changer le thème">🌓</button>
+        <button type="button" class="btn-small" id="printMenuBtn">Imprimer carte</button>
+        <button type="button" class="burger" id="burgerBtn" aria-label="Ouvrir le menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="nav-mobile liquid-glass" id="mobileNav">
+      <a href="#scroll-experience">Expérience</a>
+      <a href="#menu-section">La Carte</a>
+      <a href="#reviews-section">Avis</a>
+      <a href="#faq-section">FAQ</a>
+      <a href="#contact-section">Infos &amp; Réserver</a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Section Scroll + Canvas -->
+    <section class="scroll-stage-wrapper" id="scroll-experience">
+      <div class="sticky-stage">
+        <div class="stage-bg-blur" id="stageBgBlur"></div>
+
+        <div class="container stage-grid">
+          <div class="vertical-frame">
+            <canvas id="dishCanvas" width="720" height="1280"></canvas>
+
+            <div class="stage-overlay-mobile" id="stageCaption">
+              <span class="step-tag" id="stageTag">01 · L'ambiance</span>
+              <h1 id="stageTitle">Bienvenue à La Madrina</h1>
+              <p id="stageDesc">Coin italien cosy au cœur de Nouasseur, Casablanca · 12h00–23h30.</p>
+            </div>
+          </div>
+
+          <aside class="stage-side-panel liquid-glass" aria-label="Étapes de la dégustation">
+            <span class="step-tag" id="sideTag">01 · L'ambiance</span>
+            <h2 id="sideTitle">Bienvenue à La Madrina</h2>
+            <p id="sideDesc">Coin italien cosy à Nouasseur, Casablanca. Pizzas, pâtes, risottos, panuozzo et desserts maison.</p>
+
+            <div class="preload-status" id="preloadStatus">Chargement fluide des images : 1 / 396</div>
+
+            <div class="step-pills" id="stepPills">
+              <button type="button" class="step-pill is-active" data-step="0">01 · Salle &amp; Table</button>
+              <button type="button" class="step-pill" data-step="1">02 · Pizza Burrata</button>
+              <button type="button" class="step-pill" data-step="2">03 · Salade &amp; Antipasti</button>
+              <button type="button" class="step-pill" data-step="3">04 · Pâtes &amp; Desserts</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Carte complète & Recherche -->
+    <section class="section container" id="menu-section">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Carte du restaurant · Budget moyen 50–100 DH</p>
+          <h2>Nos spécialités italiennes</h2>
+        </div>
+
+        <div class="search-box liquid-glass">
+          <label for="menuSearch" class="sr-only">Rechercher un plat</label>
+          <input type="search" id="menuSearch" placeholder="Rechercher (burrata, truffe, pesto, tiramisu…)" />
+          <button type="button" id="clearSearch" aria-label="Effacer la recherche">✕</button>
+        </div>
+      </div>
+
+      <div class="category-bar" id="categoryBar" role="tablist" aria-label="Catégories de la carte">
+        <button type="button" class="cat-btn is-active" data-cat="all">Tout</button>
+        <button type="button" class="cat-btn" data-cat="bruschettas">Bruschettas</button>
+        <button type="button" class="cat-btn" data-cat="antipasti">Antipasti</button>
+        <button type="button" class="cat-btn" data-cat="panuozzo">Panuozzo</button>
+        <button type="button" class="cat-btn" data-cat="risotto">Risotto</button>
+        <button type="button" class="cat-btn" data-cat="pizzas">Pizzas</button>
+        <button type="button" class="cat-btn" data-cat="plats-chauds">Plats Chauds</button>
+        <button type="button" class="cat-btn" data-cat="pates">Pâtes</button>
+        <button type="button" class="cat-btn" data-cat="boissons">Jus &amp; Boissons</button>
+        <button type="button" class="cat-btn" data-cat="desserts">Desserts</button>
+      </div>
+
+      <div class="menu-grid" id="menuGrid">
+        <!-- BRUSCHETTAS -->
+        <article class="dish-card liquid-glass hover-lift" data-cat="bruschettas" data-name="bruschetta tomate mozza pesto">
+          <div class="dish-top"><h3>Tomate, Mozza, Pesto</h3><span class="price">25 DH</span></div>
+          <p>Bruschetta croustillante garnie de tomate, mozzarella et pesto.</p>
+        </article>
+        <article class="dish-card liquid-glass hover-lift" data-cat="bruschettas" data-name="bruschetta trio thon legumes grilles jambon">
+          <div class="dish-top"><h3>Trio</h3><span class="price">50 DH</span></div>
+          <p>Assortiment bruschetta : thon, légumes grillés, jambon.</p>
+        </article>
+        <article class="dish-card liquid-glass hover-lift" data-cat="bruschettas" data-name="bruschetta salmone saumon">
+          <div class="dish-top"><h3>Salmone</h3><span class="price">40 DH</span></div>
+          <p>Bruschetta aux saveurs de saumon.</p>
+        </article>
+
+        <!-- ANTIPASTI -->
+        <article class="dish-card liquid-glass hover-lift" data-cat="antipasti" data-name="cannelloni ricotta epinards sauce blanche parmesan">
+          <div class="dish-top"><h3>Cannelloni Ricotta et Épinards (2 pcs)</h3><span class="price">30 DH</span></div>
+          <p>Sauce blanche, ricotta, épinards, parmesan.</p>
+        </article>
+        <article class="dish-card liquid-glass hover-lift" data-cat="antipasti" data-name="cannelloni bolognaise viande hachee mozzarella parmesan">
+          <div class="dish-top"><h3>Cannelloni Bolognaise (2 pcs)</h3><span class="price">35 DH</span></div>
+          <p>Sauce tomate, viande hachée, mozzarella, parmesan.</p>
+        </article>
+        <article class="dish-card liquid-glass hover-lift" data-cat="antipasti" data-name="caesar poulet salade croutons anchois oeufs caille parmesan">
+          <div class="dish-top"><h3>Caesar Poulet</h3><span class="price">50 DH</span></div>
+          <p>Salade, croûtons, poulet, anchois, œufs de caille, parmesan, sauce césar.</p>
+        </article>
+        <article class="dish-card liquid-glass hover-lift" data-cat="antipasti" data-name="caesar gambas crevettes salade croutons anchois">
+          <div class="dish-top"><h3>Caesar Gambas</h3><span class="price">55 DH</span></div>
+          <p>Salade, croûtons, gambas, anchois, parmesan, œufs de caille, sauce césar.</p>
+        </article>
+        <article class="dish-card liquid-glass hover-lift" data-cat="antipasti" data-name="salade la madrina quinoa avocat mangue gambas parmesan roquette">
+          <div class="dish-top"><h3>La Madrina</h3><span class="price">55 DH</span></div>
+          <p>Trio de quinoa, avocat, mangue, gambas, parmesan, roquette, tomate cerise, vinaigrette de mangue, crème balsamique.</p>
+        </article>
+        <article class="dish-card liquid-glass hover-lift" data-cat="antipasti" data-name="salade burrata poivrons grilles aubergine courgette noix pesto">
+          <div class="dish-top"><h3>Salade Burrata</h3><span class="price">75 DH</span></div>
+          <p>Salade verte, burrata, poivrons grillés, aubergine, courgette, tomates séchées, noix, champignons, roquette, sauce pesto, crème balsamique.</p>
+        </article>
+        <article class="dish-card liquid-glass hover-lift" data-cat="antipasti" data-name="caprese mozzarella stracciatella anchois pignons pesto">
+          <div class="dish-top"><h3>Caprese</h3><span class="price">50 DH</span></div>
+          <p>Mozzarella fraîche, tomate, stracciatella, anchois, pignons de pin, sauce pesto.</p>
+        </article>
+        <article class="dish-card liquid-glass hover-lift" data-cat="antipasti" data-name="la toscane salade tomate aubergine courgettes poivrons oignons pesto">
+          <div class="dish-top"><h3>La Toscane</h3><span class="price">40 DH</span></div>
+          <p>Salade, tomate, aubergine, courgettes, poivrons, champignons, mozzarella, oignons, sauce pesto. (Servi avec salade maison)</p>
+        </article>
+
+        <!-- PANUOZZO -->
+        <article class="dish-card liquid-glass hover-lift" data-cat="panuozzo" data-name="panuozzo viande hachee legumes grilles cheddar">
+          <div class="dish-top"><h3>Panuozzo Viande Hachée</h3><span class="price">55 DH</span></div>
+          <p>Tomate, légumes grillés, champignons, cheddar, sauce maison.</p>
+        </article>
+        <article class="dish-card liquid-glass hover-lift" data-cat="panuozzo" data-name="panuozzo pollo poulet legumes grilles cheddar">
+          <div class="dish-top"><h3>Panuozzo Pollo</h3><span class="price">55 DH</span></div>
+          <p>Tomate, légumes grillés, champignons, cheddar, sauce maison.</p>
+        </article>
+        <article class="dish-card liquid-glass hover-lift" data-cat="panuozzo" data-name="panuozzo jambon charcuterie volaille emmental epinards aioli">
+          <div class="dish-top"><h3>Panuozzo Jambon</h3><span class="price">50 DH</span></div>
+          <p>Charcuterie de volaille, fromage emmental, épinards, fromage blanc, roquette, sauce aïoli.</p>
+        </article>
+        <article class="dish-card liquid-glass hover-lift" data-cat="panuozzo" data-name="panuozzo tono thon poivrons oignons olive noire pesto">
+          <div class="dish-top"><h3>Panuozzo Tono</h3><span class="price">55 DH</span></div>
+          <p>Tomate, poivrons, oignons, olive noire, fromage blanc, sauce pesto.</p>
+        </article>
+        <article class="dish-card liquid-glass hover-lift" data-cat="panuozzo" data-name="panuozzo primavera tomate aubergine courgette mozzarella roquette pesto">
+          <div class="dish-top"><h3>Panuozzo Primavera</h3><span class="price">45 DH</span></div>
+          <p>Tomate, aubergine, courgette, mozzarella, roquette, sauce pesto.</p>
+        </article>
+
+        <!-- RISOTTO -->
+        <article class="dish-card liquid-glass hover-lift" data-cat="risotto" data-name="risotto a la truffe creme champignons parmesan tomate cerise">
+          <div class="dish-top"><h3>Risotto À la Truffe</h3><span class="price">65 DH</span></div>
+          <p>Sauce crème champignons, parmesan, crème de truffe, tomate cerise.</p>
+        </article>
+        <article class="dish-card liquid-glass hover-lift" data-cat="risotto" data-name="risotto pollo poulet creme parmesan champignons ciboulette">
+          <div class="dish-top"><h3>Risotto Pollo</h3><span class="price">70 DH</span></div>
+          <p>Crème parmesan, poulet, champignons, ciboulette.</p>
+        </article>
+        <article class="dish-card liquid-glass hover-lift" data-cat="risotto" data-name="risotto mare fruits de mer gambas calamars moules parmesan roquette">
+          <div class="dish-top"><h3>Risotto Maré</h3><span class="price">80 DH</span></div>
+          <p>Sauce rosée gambas, calamars, moules, parmesan, roquette.</p>
+        </article>
+        <article class="dish-card liquid-glass hover-lift" data-cat="risotto" data-name="risotto salmone saumon fume sauce rosee parmesan aneth">
+          <div class="dish-top"><h3>Risotto Salmone</h3><span class="price">75 DH</span></div>
+          <p>Sauce rosée, saumon fumé, parmesan, aneth.</p>
+        </article>
+
+        <!-- PIZZAS -->
+        <article class="dish-card liquid-glass hover-lift" data-cat="pizzas" data-name="pizza margherita sauce tomate mozzarelle pesto">
+          <div class="dish-top"><h3>Pizza Margherita</h3><span class="price">35 DH</span></div>
+          <p>Sauce tomate, mozzarelle, pesto.</p>
+        </article>
+        <article class="dish-card liquid-glass hover-lift" data-cat="pizzas" data-name="pizza caprese mozzarelle stracciatella parmesan pignons tomate cerise">
+          <div class="dish-top"><h3>Pizza Caprese</h3><span class="price">60 DH</span></div>
+          <p>Sauce tomate, mozzarelle, stracciatella, parmesan, pignons de pin, tomate cerise.</p>
+        </article>
+        <article class="dish-card liquid-glass hover-lift" data-cat="pizzas" data-name="pizza 4 fromaggi quatre fromages sauce blanche parmesan ricotta bleu">
+          <div class="dish-top"><h3>Pizza 4 Fromaggi</h3><span class="price">65 DH</span></div>
+          <p>Sauce blanche, mozzarelle, parmesan, ricotta, bleu.</p>
+        </article>
+        <article class="dish-card liquid-glass hover-lift" data-cat="pizzas" data-name="pizza burrata roquette tomate cerise pesto balsamique">
+          <div class="dish-top"><h3>Pizza Burrata</h3><span class="price">80 DH</span></div>
+          <p>Sauce tomate, mozzarelle, burrata, roquette, tomate cerise, pesto, crème balsamique.</p>
+        </article>
+        <article class="dish-card liquid-glass hover-lift" data-cat="pizzas" data-name="pizza verdura courgette aubergine epinard roquette pesto">
+          <div class="dish-top"><h3>Pizza Verdura</h3><span class="price">50 DH</span></div>
+          <p>Sauce tomate, mozzarelle, courgette, aubergine, tomate cerise, épinard, roquette, sauce pesto.</p>
+        </article>
+        <article class="dish-card liquid-glass hover-lift" data-cat="pizzas" data-name="pizza regina jambon champignons sauce pesto">
+          <div class="dish-top"><h3>Pizza Regina</h3><span class="price">55 DH</span></div>
+          <p>Sauce tomate, mozzarelle, jambon, champignons, sauce pesto.</p>
+        </article>
+        <article class="dish-card liquid-glass hover-lift" data-cat="pizzas" data-name="pizza la madrina sauce blanche gorgonzola epinards champignons pignons">
+          <div class="dish-top"><h3>Pizza La Madrina</h3><span class="price">65 DH</span></div>
+          <p>Sauce blanche, mozzarelle, gorgonzola, épinards, champignons, pignons de pin.</p>
+        </article>
+        <article class="dish-card liquid-glass hover-lift" data-cat="pizzas" data-name="pizza greck grecque feta tomates sechees epinards champignons">
+          <div class="dish-top"><h3>Pizza Greck</h3><span class="price">65 DH</span></div>
+          <p>Sauce tomate, mozzarelle, fromage feta, tomates séchées, épinards, champignons.</p>
+        </article>
+        <article class="dish-card liquid-glass hover-lift" data-cat="pizzas" data-name="pizza pollo blanc de poulet champignons oignons tomate cerise">
+          <div class="dish-top"><h3>Pizza Pollo</h3><span class="price">60 DH</span></div>
+          <p>Sauce blanche, mozzarelle, blanc de poulet, champignons, oignons, tomate cerise.</p>
+        </article>
+        <article class="dish-card liquid-glass hover-lift" data-cat="pizzas" data-name="pizza pepperoni champignons ricotta creme balsamique">
+          <div class="dish-top"><h3>Pizza Peppéroni</h3><span class="price">65 DH</span></div>
+          <p>Sauce blanche, mozzarelle, peppéroni, champignons, ricotta, sauce crème balsamique.</p>
+        </article>
+        <article class="dish-card liquid-glass hover-lift" data-cat="pizzas" data-name="pizza carnivora viande hachee champignons oignons tomate cerise">
+          <div class="dish-top"><h3>Pizza Carnivora</h3><span class="price">60 DH</span></div>
+          <p>Sauce tomate, mozzarelle, viande hachée, champignons, oignons, tomate cerise.</p>
+        </article>
+        <article class="dish-card liquid-glass hover-lift" data-cat="pizzas" data-name="pizza tonato thon oignons olive noire pesto">
+          <div class="dish-top"><h3>Pizza Tonato</h3><span class="price">55 DH</span></div>
+          <p>Sauce tomate, mozzarelle, thon, oignons, olive noire, pesto.</p>
+        </article>
+        <article class="dish-card liquid-glass hover-lift" data-cat="pizzas" data-name="pizza marinara gambas calamars moules pesto">
+          <div class="dish-top"><h3>Pizza Marinara</h3><span class="price">70 DH</span></div>
+          <p>Sauce tomate, mozzarelle, gambas, calamars, moules, pesto.</p>
+        </article>
+        <article class="dish-card liquid-glass hover-lift" data-cat="pizzas" data-name="pizza salmone saumon fume tomate cerise">
+          <div class="dish-top"><h3>Pizza Salmone</h3><span class="price">75 DH</span></div>
+          <p>Sauce blanche, mozzarelle, saumon fumé, tomate cerise.</p>
+        </article>
+        <article class="dish-card liquid-glass hover-lift" data-cat="pizzas" data-name="pizza tartufo truffe creme de truffe champignons roquette">
+          <div class="dish-top"><h3>Pizza Tartufo</h3><span class="price">65 DH</span></div>
+          <p>Sauce blanche, mozzarelle, crème de truffe, champignons, roquette.</p>
+        </article>
+
+        <!-- PLATS CHAUDS -->
+        <article class="dish-card liquid-glass hover-lift" data-cat="plats-chauds" data-name="emince de poulet a l ancienne garnitures">
+          <div class="dish-top"><h3>Émincé de Poulet à l'Ancienne</h3><span class="price">69 DH</span></div>
+          <p>Servi avec garnitures.</p>
+        </article>
+        <article class="dish-card liquid-glass hover-lift" data-cat="plats-chauds" data-name="poulet parmigiana garnitures">
+          <div class="dish-top"><h3>Poulet Parmigiana</h3><span class="price">79 DH</span></div>
+          <p>Servi avec garnitures.</p>
+        </article>
+        <article class="dish-card liquid-glass hover-lift" data-cat="plats-chauds" data-name="emince de boeuf garnitures">
+          <div class="dish-top"><h3>Émincé de Bœuf</h3><span class="price">89 DH</span></div>
+          <p>Servi avec garnitures.</p>
+        </article>
+        <article class="dish-card liquid-glass hover-lift" data-cat="plats-chauds" data-name="pave de saumon garnitures">
+          <div class="dish-top"><h3>Pavé de Saumon</h3><span class="price">99 DH</span></div>
+          <p>Servi avec garnitures.</p>
+        </article>
+
+        <!-- PÂTES -->
+        <article class="dish-card liquid-glass hover-lift" data-cat="pates" data-name="spaghetti bolognaise sauce tomate viande hachee parmesan basilic">
+          <div class="dish-top"><h3>Spaghetti Bolognaise</h3><span class="price">60 DH</span></div>
+          <p>Sauce tomate, viande hachée, parmesan, basilic.</p>
+        </article>
+        <article class="dish-card liquid-glass hover-lift" data-cat="pates" data-name="spaghetti aglio legumes grilles huile olive ail parmesan basilic">
+          <div class="dish-top"><h3>Spaghetti Aglio</h3><span class="price">45 DH</span></div>
+          <p>Légumes grillés, huile d'olive, ail, parmesan, basilic.</p>
+        </article>
+        <article class="dish-card liquid-glass hover-lift" data-cat="pates" data-name="penne carbonara sauce blanche jambon champignons epinards parmesan">
+          <div class="dish-top"><h3>Penne Carbonara</h3><span class="price">55 DH</span></div>
+          <p>Sauce blanche, jambon, champignons, épinards, parmesan.</p>
+        </article>
+        <article class="dish-card liquid-glass hover-lift" data-cat="pates" data-name="rigatoni pesto bacon boeuf croutons parmesan ciboulette">
+          <div class="dish-top"><h3>Rigatoni Pesto Bacon</h3><span class="price">60 DH</span></div>
+          <p>Sauce crème pesto, bacon de bœuf, croûtons, parmesan, ciboulette.</p>
+        </article>
+        <article class="dish-card liquid-glass hover-lift" data-cat="pates" data-name="penne pollo sauce creme champignons poulet parmesan muscade">
+          <div class="dish-top"><h3>Penne Pollo</h3><span class="price">55 DH</span></div>
+          <p>Sauce crème champignons, poulet, parmesan, noix de muscade.</p>
+        </article>
+        <article class="dish-card liquid-glass hover-lift" data-cat="pates" data-name="penne pesto gambas creme pesto parmesan">
+          <div class="dish-top"><h3>Penne Pesto Gambas</h3><span class="price">65 DH</span></div>
+          <p>Sauce crème pesto, gambas, parmesan.</p>
+        </article>
+        <article class="dish-card liquid-glass hover-lift" data-cat="pates" data-name="rigatoni quatro fromaggi a la truffe gorgonzola gruyere parmesan bleu">
+          <div class="dish-top"><h3>Rigatoni Quatro Fromaggi à la Truffe</h3><span class="price">70 DH</span></div>
+          <p>Sauce blanche, crème de truffe, gorgonzola, gruyère, parmesan, bleu.</p>
+        </article>
+        <article class="dish-card liquid-glass hover-lift" data-cat="pates" data-name="tagliatelles la madrina ricotta epinards fromage bleu pignons de pin">
+          <div class="dish-top"><h3>Tagliatelles La Madrina</h3><span class="price">65 DH</span></div>
+          <p>Sauce blanche, ricotta, épinards, fromage bleu, pignons de pin.</p>
+        </article>
+        <article class="dish-card liquid-glass hover-lift" data-cat="pates" data-name="linguini scampi salmon gambas saumon fume epinards ail ciboulette">
+          <div class="dish-top"><h3>Linguini Scampi &amp; Salmon</h3><span class="price">85 DH</span></div>
+          <p>Sauce blanche, gambas, saumon fumé, épinards, ail, ciboulette.</p>
+        </article>
+        <article class="dish-card liquid-glass hover-lift" data-cat="pates" data-name="spaghetti a l encre de seiche aux gambas tomates huile olive ail parmesan">
+          <div class="dish-top"><h3>Spaghetti à l'Encre de Seiche aux Gambas</h3><span class="price">70 DH</span></div>
+          <p>Gambas, dés de tomates, huile d'olive, ail, parmesan, ciboulette.</p>
+        </article>
+        <article class="dish-card liquid-glass hover-lift" data-cat="pates" data-name="linguini frutti mare fruits de mer gambas calamars moules parmesan">
+          <div class="dish-top"><h3>Linguini Frutti Mare</h3><span class="price">75 DH</span></div>
+          <p>Sauce blanche, gambas, calamars, moules, parmesan.</p>
+        </article>
+        <article class="dish-card liquid-glass hover-lift" data-cat="pates" data-name="tagliatelles gamberretti gambas sauce tomate parmesan persil ciboulette ail">
+          <div class="dish-top"><h3>Tagliatelles Gamberretti</h3><span class="price">65 DH</span></div>
+          <p>Sauce tomate, gambas, parmesan, persil, ciboulette, ail.</p>
+        </article>
+        <article class="dish-card liquid-glass hover-lift" data-cat="pates" data-name="linguini salmone saumon fume sauce rosee epinards parmesan">
+          <div class="dish-top"><h3>Linguini Salmone</h3><span class="price">75 DH</span></div>
+          <p>Sauce rosée, saumon fumé, épinards, parmesan.</p>
+        </article>
+        <article class="dish-card liquid-glass hover-lift" data-cat="pates" data-name="fusilli thon sauce tomate olive noire parmesan">
+          <div class="dish-top"><h3>Fusilli Thon</h3><span class="price">55 DH</span></div>
+          <p>Sauce tomate, thon, olive noire, parmesan.</p>
+        </article>
+
+        <!-- JUS & BOISSONS -->
+        <article class="dish-card liquid-glass hover-lift" data-cat="boissons" data-name="limoncello citron menthe miel cassonade eau minerale">
+          <div class="dish-top"><h3>Limoncello</h3><span class="price">23 DH</span></div>
+          <p>Citron, menthe, miel, cassonade, eau minérale.</p>
+        </article>
+        <article class="dish-card liquid-glass hover-lift" data-cat="boissons" data-name="zenzero gingembre citron miel">
+          <div class="dish-top"><h3>Zenzero</h3><span class="price">25 DH</span></div>
+          <p>Gingembre, citron, miel.</p>
+        </article>
+        <article class="dish-card liquid-glass hover-lift" data-cat="boissons" data-name="vitamines ace orange citron carotte">
+          <div class="dish-top"><h3>Vitamines A C E</h3><span class="price">30 DH</span></div>
+          <p>Orange, citron, carotte.</p>
+        </article>
+        <article class="dish-card liquid-glass hover-lift" data-cat="boissons" data-name="jus d orange frais">
+          <div class="dish-top"><h3>Jus d'Orange</h3><span class="price">18 DH</span></div>
+          <p>Jus pressé frais.</p>
+        </article>
+        <article class="dish-card liquid-glass hover-lift" data-cat="boissons" data-name="jus de carotte frais">
+          <div class="dish-top"><h3>Jus de Carotte</h3><span class="price">18 DH</span></div>
+          <p>Jus frais.</p>
+        </article>
+        <article class="dish-card liquid-glass hover-lift" data-cat="boissons" data-name="jus de fruit">
+          <div class="dish-top"><h3>Jus de Fruit</h3><span class="price">~20 DH</span></div>
+          <p>Jus de fruit (tarif indicatif).</p>
+        </article>
+        <article class="dish-card liquid-glass hover-lift" data-cat="boissons" data-name="sodas orangina oulmes sidi ali cafe espresso">
+          <div class="dish-top"><h3>Sodas · Orangina · Café Espresso</h3><span class="price">12–16 DH</span></div>
+          <p>Sodas (15 DH), Orangina (16 DH), Oulmes &amp; Sidi Ali 50cl (12 DH), Café espresso (15 DH).</p>
+        </article>
+
+        <!-- DESSERTS -->
+        <article class="dish-card liquid-glass hover-lift" data-cat="desserts" data-name="panna cotta dessert">
+          <div class="dish-top"><h3>Panna Cotta</h3><span class="price">25 DH</span></div>
+          <p>Dessert italien crémeux.</p>
+        </article>
+        <article class="dish-card liquid-glass hover-lift" data-cat="desserts" data-name="tiramisu dessert">
+          <div class="dish-top"><h3>Tiramisu</h3><span class="price">30 DH</span></div>
+          <p>Grand classique italien (dont tiramisu pistache apprécié des clients).</p>
+        </article>
+        <article class="dish-card liquid-glass hover-lift" data-cat="desserts" data-name="fondant au chocolat boule vanille">
+          <div class="dish-top"><h3>Fondant au Chocolat</h3><span class="price">40 DH</span></div>
+          <p>Servi avec une boule vanille.</p>
+        </article>
+        <article class="dish-card liquid-glass hover-lift" data-cat="desserts" data-name="tarte fine aux pommes boule vanille">
+          <div class="dish-top"><h3>Tarte Fine aux Pommes</h3><span class="price">40 DH</span></div>
+          <p>Servie avec une boule vanille.</p>
+        </article>
+        <article class="dish-card liquid-glass hover-lift" data-cat="desserts" data-name="tiramisu crumble nutella">
+          <div class="dish-top"><h3>Tiramisu Crumble Nutella</h3><span class="price">~35 DH</span></div>
+          <p>Tiramisu gourmand au crumble et Nutella (tarif indicatif).</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Avis clients -->
+    <section class="section container" id="reviews-section">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Retours clients · Note globale 4,5 / 5 (16 avis)</p>
+          <h2>Ce que disent nos visiteurs</h2>
+        </div>
+        <div class="score-badges liquid-glass">
+          <span>Cuisine : <strong>8,8/10</strong></span>
+          <span>Service : <strong>8,5/10</strong></span>
+          <span>Ambiance : <strong>7,5/10</strong></span>
+        </div>
+      </div>
+
+      <div class="reviews-grid">
+        <article class="review-card liquid-glass hover-lift">
+          <div class="review-head"><strong>Daniel Steinberg</strong><span>★★★★★ · Il y a 11 mois</span></div>
+          <p>Pizza savoureuse, équipe agréable, excellente musique et tiramisu à la pistache délicieux.</p>
+        </article>
+
+        <article class="review-card liquid-glass hover-lift">
+          <div class="review-head"><strong>Jaydeep Solanki</strong><span>★★★★★ · Il y a 1 an</span></div>
+          <p>Excellente pizza végétarienne authentique, belle présentation et service attentif.</p>
+        </article>
+
+        <article class="review-card liquid-glass hover-lift">
+          <div class="review-head"><strong>Scott Haynes</strong><span>★★★★★ · Il y a 1 an</span></div>
+          <p>Pizza très réussie, pâtes et salades également très appréciées, idéal près de l'aéroport.</p>
+        </article>
+
+        <article class="review-card liquid-glass hover-lift">
+          <div class="review-head"><strong>Johnnie McMillan</strong><span>★★★★★ · Il y a 1 an</span></div>
+          <p>Belle découverte à Nouasseur : ravioli aux fromages très réussi et cadre soigné pour un espace intime.</p>
+        </article>
+
+        <article class="review-card liquid-glass hover-lift">
+          <div class="review-head"><strong>Khadija Kashgari</strong><span>★★★★★ · Il y a 1 an</span></div>
+          <p>Très bonne cuisine italienne (ravioli quatre fromages, risotto fruits de mer, salade burrata, pizza) ; service parfois un peu lent.</p>
+        </article>
+
+        <article class="review-card liquid-glass hover-lift">
+          <div class="review-head"><strong>Meryem H.</strong><span>★★☆☆☆ · Il y a 1 an</span></div>
+          <p>Retour plus mitigé sur une assiette de pâtes jugée décevante ce jour-là : l'équipe veille à la régularité en cuisine.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- FAQ dépliable -->
+    <section class="section container" id="faq-section">
+      <p class="eyebrow">Infos pratiques</p>
+      <h2>Questions fréquentes</h2>
+
+      <div class="faq-list">
+        <div class="faq-item liquid-glass">
+          <button type="button" class="faq-question" aria-expanded="false">
+            <span>Quels sont les horaires et l'adresse exacte de La Madrina ?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Ouvert tous les jours (lundi au dimanche) de <strong>12h00 à 23h30</strong> à <strong>Résidence La Perle 4, Immeuble 2, Nouasseur, Casablanca</strong>.</p>
+          </div>
+        </div>
+
+        <div class="faq-item liquid-glass">
+          <button type="button" class="faq-question" aria-expanded="false">
+            <span>Quel est le budget moyen et les services sur place ?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Comptez en moyenne <strong>50 à 100 DH</strong> par personne. Ambiance cosy avec Wi-Fi gratuit, climatisation et voiturier.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact, Horaires & Réservation -->
+    <section class="section container" id="contact-section">
+      <div class="contact-layout">
+        <div class="liquid-glass contact-info">
+          <p class="eyebrow">Adresse &amp; Horaires</p>
+          <h2>La Madrina — Nouasseur</h2>
+          <p>Ouvert tous les jours : <strong>12h00 – 23h30</strong> · Budget moyen : <strong>50–100 DH</strong>.</p>
+
+          <div class="copy-row">
+            <span id="addressText">Résidence La Perle 4, Immeuble 2, Nouasseur, Casablanca</span>
+            <button type="button" class="btn-small" data-copy="#addressText">Copier</button>
+          </div>
+
+          <div class="copy-row">
+            <span id="hoursText">Lun–Dim : 12:00 – 23:30</span>
+            <button type="button" class="btn-small" data-copy="#hoursText">Copier</button>
+          </div>
+        </div>
+
+        <form class="liquid-glass booking-form" id="bookingForm" novalidate>
+          <div class="field">
+            <label for="clientName">Nom complet *</label>
+            <input type="text" id="clientName" name="name" required placeholder="Ex. Youssef Alami" />
+          </div>
+
+          <div class="field">
+            <label for="clientPhone">Téléphone ou email *</label>
+            <input type="text" id="clientPhone" name="contact" required placeholder="06 XX XX XX XX" />
+          </div>
+
+          <div class="field">
+            <label for="clientPass">Code d'accès groupe privé (optionnel)</label>
+            <div class="password-wrap">
+              <input type="password" id="clientPass" name="passcode" placeholder="Optionnel" />
+              <button type="button" id="togglePass" class="btn-ghost">Afficher</button>
+            </div>
+          </div>
+
+          <input type="hidden" name="utm_source" id="utmSource" />
+          <input type="hidden" name="utm_medium" id="utmMedium" />
+          <input type="hidden" name="utm_campaign" id="utmCampaign" />
+
+          <div class="form-feedback error-msg" id="formError" role="alert"></div>
+          <div class="form-feedback success-msg" id="formSuccess" role="status"></div>
+
+          <button type="submit" class="btn-primary">Envoyer la demande</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <p>La Madrina — Résidence La Perle 4, Immeuble 2, Nouasseur, Casablanca · Dernière mise à jour : <span id="lastUpdated"></span></p>
+  </footer>
+
+  <div class="modal-backdrop" id="confirmModal" aria-hidden="true">
+    <div class="modal-card liquid-glass">
+      <h3>Demande enregistrée</h3>
+      <p id="modalSummary">Votre demande a bien été préparée.</p>
+      <button type="button" class="btn-primary" id="closeModalBtn">Fermer</button>
+    </div>
+  </div>
+
+  <div class="cookie-banner liquid-glass" id="cookieBanner">
+    <p>Nous utilisons des cookies techniques et de mesure d'audience pour améliorer votre visite.</p>
+    <div class="cookie-actions">
+      <button type="button" class="btn-small" id="acceptCookies">Accepter</button>
+      <button type="button" class="btn-ghost" id="declineCookies">Refuser</button>
+    </div>
+  </div>
+
+  <div class="floating-controls">
+    <button type="button" class="float-btn top-btn liquid-glass" id="backToTop" aria-label="Retour en haut">↑</button>
+    <a href="#contact-section" class="float-btn wa-btn" aria-label="Réserver ou nous contacter">Réserver</a>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
