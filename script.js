@@ -7,38 +7,21 @@ if (updatedEl) {
   });
 }
 
-// Thème sombre espresso/or par défaut + option thème clair
+// Thème sombre par défaut + option thème clair
 const htmlEl = document.documentElement;
 const themeToggle = document.getElementById("themeToggle");
-const savedTheme = localStorage.getItem("madrina_theme") || "dark";
+let savedTheme = "dark";
+try { savedTheme = localStorage.getItem("madrina_theme") || "dark"; } catch {}
 htmlEl.setAttribute("data-theme", savedTheme);
 
 themeToggle?.addEventListener("click", () => {
   const next = htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
   htmlEl.setAttribute("data-theme", next);
-  localStorage.setItem("madrina_theme", next);
+  try { localStorage.setItem("madrina_theme", next); } catch {}
 });
 
-// Scroll reveal fluide (style motion reveal)
-const revealSections = document.querySelectorAll(".reveal-section");
-if ("IntersectionObserver" in window) {
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.08 }
-  );
-  revealSections.forEach((sec) => observer.observe(sec));
-} else {
-  revealSections.forEach((sec) => sec.classList.add("is-visible"));
-}
-
 // Menu mobile
+const siteHeader = document.getElementById("siteHeader");
 const burgerBtn = document.getElementById("burgerBtn");
 const mobileNav = document.getElementById("mobileNav");
 burgerBtn?.addEventListener("click", () => {
@@ -57,7 +40,19 @@ document.getElementById("printMenuBtn")?.addEventListener("click", () => {
   window.print();
 });
 
-// Filtrage carte + état vide utile
+// Mentions légales (fenêtre ouverte depuis le formulaire et le pied de page)
+const legalDialog = document.getElementById("legalDialog");
+document.querySelectorAll("[data-open-legal]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    if (legalDialog && typeof legalDialog.showModal === "function") legalDialog.showModal();
+  });
+});
+document.getElementById("closeLegal")?.addEventListener("click", () => legalDialog?.close());
+legalDialog?.addEventListener("click", (e) => {
+  if (e.target === legalDialog) legalDialog.close();
+});
+
+// Filtrage de la carte (recherche sans accents + catégories)
 const searchInput = document.getElementById("menuSearch");
 const clearSearch = document.getElementById("clearSearch");
 const resetFiltersBtn = document.getElementById("resetFiltersBtn");
@@ -66,30 +61,34 @@ const categoryBlocks = Array.from(document.querySelectorAll(".menu-category-bloc
 const catButtons = Array.from(document.querySelectorAll(".cat-btn"));
 let activeCategory = "all";
 
+const normalize = (s) => (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+function selectCategory(cat) {
+  activeCategory = cat || "all";
+  catButtons.forEach((b) => {
+    const on = b.dataset.cat === activeCategory;
+    b.classList.toggle("is-active", on);
+    b.setAttribute("aria-pressed", String(on));
+  });
+  filterDishes();
+}
+
 function filterDishes() {
-  const q = (searchInput?.value || "").trim().toLowerCase();
+  const q = normalize((searchInput?.value || "").trim());
   let totalVisible = 0;
 
   categoryBlocks.forEach((block) => {
-    const matchesCat = activeCategory === "all" || block.dataset.cat === activeCategory;
-    if (!matchesCat) {
+    if (activeCategory !== "all" && block.dataset.cat !== activeCategory) {
       block.classList.add("is-hidden");
       return;
     }
-
-    const cards = Array.from(block.querySelectorAll(".dish-card"));
     let visibleInBlock = 0;
-
-    cards.forEach((card) => {
-      const hay = `${card.dataset.name || ""} ${card.textContent || ""}`.toLowerCase();
-      const match = !q || hay.includes(q);
-      card.style.display = match ? "" : "none";
-      if (match) {
-        visibleInBlock += 1;
-        totalVisible += 1;
-      }
+    block.querySelectorAll(".menu-item").forEach((item) => {
+      const match = !q || normalize(item.textContent).includes(q);
+      item.style.display = match ? "" : "none";
+      if (match) visibleInBlock += 1;
     });
-
+    totalVisible += visibleInBlock;
     block.classList.toggle("is-hidden", visibleInBlock === 0);
   });
 
@@ -97,13 +96,8 @@ function filterDishes() {
 }
 
 catButtons.forEach((btn) => {
-  btn.addEventListener("click", () => {
-    activeCategory = btn.dataset.cat || "all";
-    catButtons.forEach((b) => b.classList.toggle("is-active", b === btn));
-    filterDishes();
-  });
+  btn.addEventListener("click", () => selectCategory(btn.dataset.cat || "all"));
 });
-
 searchInput?.addEventListener("input", filterDishes);
 clearSearch?.addEventListener("click", () => {
   if (searchInput) searchInput.value = "";
@@ -111,9 +105,7 @@ clearSearch?.addEventListener("click", () => {
 });
 resetFiltersBtn?.addEventListener("click", () => {
   if (searchInput) searchInput.value = "";
-  activeCategory = "all";
-  catButtons.forEach((b) => b.classList.toggle("is-active", b.dataset.cat === "all"));
-  filterDishes();
+  selectCategory("all");
 });
 
 // Boutons copier
@@ -132,7 +124,9 @@ document.querySelectorAll("[data-copy]").forEach((btn) => {
   });
 });
 
-// Formulaire avec bouton grisé expliqué pendant traitement
+// Formulaire de réservation
+// ⚠ À BRANCHER : pour l'instant la demande n'est envoyée nulle part (simulation).
+// Relier à un service (Formspree, e-mail, WhatsApp…) avant la mise en ligne.
 const bookingForm = document.getElementById("bookingForm");
 const submitBtn = document.getElementById("submitBtn");
 const formError = document.getElementById("formError");
@@ -156,13 +150,13 @@ bookingForm?.addEventListener("submit", (e) => {
     return;
   }
   if (!accepted) {
-    formError.textContent = "Veuillez cocher l'acceptation des conditions et de la confidentialité.";
+    formError.textContent = "Veuillez accepter la politique de confidentialité.";
     return;
   }
 
   if (submitBtn) {
     submitBtn.disabled = true;
-    submitBtn.textContent = "Enregistrement en cours… (bouton désactivé)";
+    submitBtn.textContent = "Envoi en cours…";
   }
 
   setTimeout(() => {
@@ -175,28 +169,12 @@ bookingForm?.addEventListener("submit", (e) => {
   }, 500);
 });
 
-// Cookies
-const cookieBanner = document.getElementById("cookieBanner");
-if (!localStorage.getItem("madrina_cookies")) {
-  cookieBanner?.classList.add("is-visible");
-}
-document.getElementById("acceptCookies")?.addEventListener("click", () => {
-  localStorage.setItem("madrina_cookies", "accepted");
-  cookieBanner?.classList.remove("is-visible");
-});
-document.getElementById("declineCookies")?.addEventListener("click", () => {
-  localStorage.setItem("madrina_cookies", "declined");
-  cookieBanner?.classList.remove("is-visible");
-});
-
-// Scroll Canvas : image améliorée en premier (index 0), puis frames de scroll
+// ───────── Animation canvas au scroll ─────────
 const progressBar = document.getElementById("progressBar");
 const backToTop = document.getElementById("backToTop");
 const stageWrapper = document.getElementById("scroll-experience");
 const canvas = document.getElementById("dishCanvas");
 const ctx = canvas?.getContext("2d", { alpha: false });
-const stageBgBlur = document.getElementById("stageBgBlur");
-const preloadStatus = document.getElementById("preloadStatus");
 
 const stageTag = document.getElementById("stageTag");
 const stageTitle = document.getElementById("stageTitle");
@@ -204,24 +182,27 @@ const stageDesc = document.getElementById("stageDesc");
 const sideTag = document.getElementById("sideTag");
 const sideTitle = document.getElementById("sideTitle");
 const sideDesc = document.getElementById("sideDesc");
-const stepPills = Array.from(document.querySelectorAll(".step-pill"));
+const stepProgress = document.getElementById("stepProgress");
+const stepCount = document.getElementById("stepCount");
+const segFills = Array.from(document.querySelectorAll("#stepProgress .segs i"));
+const scrollHints = Array.from(document.querySelectorAll(".scroll-hint"));
 
 const steps = [
-  { max: 0.25, at: 0.0, tag: "01 · L'ambiance", title: "Bienvenue à La Madrina", desc: "Nouasseur, Casablanca · Ouvert tous les jours de 12h00 à 23h30." },
-  { max: 0.55, at: 0.38, tag: "02 · Pizzas", title: "Pizzas de la Carte (35 à 80 DH)", desc: "Margherita, 4 Fromaggi, Tartufo, Burrata et créations maison." },
-  { max: 0.80, at: 0.66, tag: "03 · Antipasti & Risotto", title: "Entrées, Panuozzo & Risotti", desc: "Bruschettas, salades, panuozzo et risottos à la truffe ou Maré." },
-  { max: 1.01, at: 0.90, tag: "04 · Pâtes & Desserts", title: "Pâtes, Plats Chauds & Desserts", desc: "Spaghetti, linguini, tagliatelles, plats chauds et desserts." }
+  { max: 0.25, tag: "01 · L'ambiance", title: "Bienvenue à La Madrina", desc: "Nouasseur, Casablanca · Ouvert tous les jours de 12h00 à 23h30." },
+  { max: 0.55, tag: "02 · Pizzas", title: "Pizzas de la Carte (35 à 80 DH)", desc: "Margherita, 4 Fromaggi, Tartufo, Burrata et créations maison." },
+  { max: 0.80, tag: "03 · Antipasti & Risotto", title: "Entrées, Panuozzo & Risotti", desc: "Bruschettas, salades, panuozzo et risottos à la truffe ou Maré." },
+  { max: 1.01, tag: "04 · Pâtes & Desserts", title: "Pâtes, Plats Chauds & Desserts", desc: "Spaghetti, linguini, tagliatelles, plats chauds et desserts." }
 ];
 
+// Image 0 = hero-salle.jpg (si présente), puis frame_0001.webp → frame_0396.webp (à la racine)
 const SCROLL_FRAMES_COUNT = 396;
 const TOTAL_ITEMS = SCROLL_FRAMES_COUNT + 1;
 const images = new Array(TOTAL_ITEMS).fill(null);
 const loadedFlags = new Array(TOTAL_ITEMS).fill(false);
-let loadedScrollCount = 0;
 let targetItemIndex = 0;
 let lastDrawnItemIndex = -1;
-let lastBgSrc = "";
 let rafId = null;
+let lastScrollY = 0;
 
 function getItemSrc(itemIndex) {
   if (itemIndex === 0) return "hero-salle.jpg";
@@ -240,12 +221,6 @@ function loadItem(itemIndex, highPriority = false) {
         try { await img.decode(); } catch {}
       }
       loadedFlags[itemIndex] = true;
-      if (itemIndex > 0) {
-        loadedScrollCount += 1;
-        if (preloadStatus && (loadedScrollCount % 12 === 0 || loadedScrollCount === SCROLL_FRAMES_COUNT)) {
-          preloadStatus.textContent = `Chargement progressif : ${loadedScrollCount} / ${SCROLL_FRAMES_COUNT} images`;
-        }
-      }
       if (itemIndex === targetItemIndex || lastDrawnItemIndex === -1) {
         drawItem(targetItemIndex);
       }
@@ -272,19 +247,15 @@ async function preloadGradually() {
   }
 }
 
+function isReady(i) {
+  return i >= 0 && i < TOTAL_ITEMS && loadedFlags[i] && images[i]?.complete && images[i]?.naturalWidth > 0;
+}
+
 function resolveItemToDraw(desiredIndex) {
-  if (loadedFlags[desiredIndex] && images[desiredIndex]?.complete && images[desiredIndex]?.naturalWidth > 0) {
-    return desiredIndex;
-  }
+  if (isReady(desiredIndex)) return desiredIndex;
   for (let offset = 1; offset <= 15; offset++) {
-    const earlier = desiredIndex - offset;
-    if (earlier >= 0 && loadedFlags[earlier] && images[earlier]?.complete && images[earlier]?.naturalWidth > 0) {
-      return earlier;
-    }
-    const later = desiredIndex + offset;
-    if (later < TOTAL_ITEMS && loadedFlags[later] && images[later]?.complete && images[later]?.naturalWidth > 0) {
-      return later;
-    }
+    if (isReady(desiredIndex - offset)) return desiredIndex - offset;
+    if (isReady(desiredIndex + offset)) return desiredIndex + offset;
   }
   return lastDrawnItemIndex;
 }
@@ -299,37 +270,41 @@ function drawItem(desiredIndex) {
     if (canvas.width !== img.naturalWidth || canvas.height !== img.naturalHeight) {
       canvas.width = img.naturalWidth;
       canvas.height = img.naturalHeight;
+      lastDrawnItemIndex = -1;
     }
     if (indexToDraw !== lastDrawnItemIndex) {
       ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
       lastDrawnItemIndex = indexToDraw;
-      if (stageBgBlur && img.src !== lastBgSrc) {
-        lastBgSrc = img.src;
-        stageBgBlur.style.backgroundImage = `url("${img.src}")`;
-      }
     }
   }
 }
 
 function setStepTexts(step) {
-  [stageTag, sideTag].forEach((el) => {
-    if (el && el.textContent !== step.tag) el.textContent = step.tag;
-  });
-  [stageTitle, sideTitle].forEach((el) => {
-    if (el && el.textContent !== step.title) el.textContent = step.title;
-  });
-  [stageDesc, sideDesc].forEach((el) => {
-    if (el && el.textContent !== step.desc) el.textContent = step.desc;
-  });
+  [stageTag, sideTag].forEach((el) => { if (el && el.textContent !== step.tag) el.textContent = step.tag; });
+  [stageTitle, sideTitle].forEach((el) => { if (el && el.textContent !== step.title) el.textContent = step.title; });
+  [stageDesc, sideDesc].forEach((el) => { if (el && el.textContent !== step.desc) el.textContent = step.desc; });
 }
 
 function updateScrollUI() {
   rafId = null;
+  const y = window.scrollY;
   const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-  const pageProgress = docHeight > 0 ? Math.min(Math.max(window.scrollY / docHeight, 0), 1) : 0;
+  const pageProgress = docHeight > 0 ? Math.min(Math.max(y / docHeight, 0), 1) : 0;
 
   if (progressBar) progressBar.style.width = `${pageProgress * 100}%`;
-  if (backToTop) backToTop.classList.toggle("is-visible", window.scrollY > 400);
+  if (backToTop) backToTop.classList.toggle("is-visible", y > 400);
+  scrollHints.forEach((h) => h.classList.toggle("is-hidden", y > 40));
+
+  // Mobile : l'en-tête se masque en descendant (ne cache pas le plat) et revient en remontant
+  if (siteHeader) {
+    const menuOpen = mobileNav?.classList.contains("is-open");
+    if (window.innerWidth <= 860 && !menuOpen && y > 80 && y > lastScrollY + 4) {
+      siteHeader.classList.add("is-hidden");
+    } else if (y < lastScrollY - 4 || y <= 80) {
+      siteHeader.classList.remove("is-hidden");
+    }
+  }
+  lastScrollY = y;
 
   if (stageWrapper) {
     const rect = stageWrapper.getBoundingClientRect();
@@ -356,25 +331,18 @@ function updateScrollUI() {
     const stepIndex = activeIdx === -1 ? steps.length - 1 : activeIdx;
     setStepTexts(steps[stepIndex]);
 
-    stepPills.forEach((pill, i) => {
-      pill.classList.toggle("is-active", i === stepIndex);
+    // Indicateur de progression : 4 segments qui se remplissent
+    segFills.forEach((fill, i) => {
+      const v = Math.min(Math.max(stageProgress * 4 - i, 0), 1);
+      fill.style.transform = `scaleX(${v})`;
     });
+    if (stepCount) stepCount.textContent = `0${stepIndex + 1} / 04`;
+    stepProgress?.setAttribute("aria-valuenow", String(stepIndex + 1));
   }
 }
 
-stepPills.forEach((pill, idx) => {
-  pill.addEventListener("click", () => {
-    if (!stageWrapper) return;
-    const scrollable = stageWrapper.offsetHeight - window.innerHeight;
-    const targetTop = stageWrapper.offsetTop + scrollable * (steps[idx]?.at ?? 0);
-    window.scrollTo({ top: targetTop, behavior: "smooth" });
-  });
-});
-
 function scheduleScrollUpdate() {
-  if (!rafId) {
-    rafId = requestAnimationFrame(updateScrollUI);
-  }
+  if (!rafId) rafId = requestAnimationFrame(updateScrollUI);
 }
 
 window.addEventListener("scroll", scheduleScrollUpdate, { passive: true });
@@ -384,3 +352,4 @@ backToTop?.addEventListener("click", () => {
 });
 
 preloadGradually().then(updateScrollUI);
+updateScrollUI();
