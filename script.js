@@ -7,10 +7,10 @@ if (updatedEl) {
   });
 }
 
-// Thème clair par défaut (#FDEFD6 / #731328 / #FEC40B)
+// Thème sombre espresso/or par défaut + option thème clair
 const htmlEl = document.documentElement;
 const themeToggle = document.getElementById("themeToggle");
-const savedTheme = localStorage.getItem("madrina_theme") || "light";
+const savedTheme = localStorage.getItem("madrina_theme") || "dark";
 htmlEl.setAttribute("data-theme", savedTheme);
 
 themeToggle?.addEventListener("click", () => {
@@ -18,6 +18,25 @@ themeToggle?.addEventListener("click", () => {
   htmlEl.setAttribute("data-theme", next);
   localStorage.setItem("madrina_theme", next);
 });
+
+// Scroll reveal fluide (style motion reveal)
+const revealSections = document.querySelectorAll(".reveal-section");
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.08 }
+  );
+  revealSections.forEach((sec) => observer.observe(sec));
+} else {
+  revealSections.forEach((sec) => sec.classList.add("is-visible"));
+}
 
 // Menu mobile
 const burgerBtn = document.getElementById("burgerBtn");
@@ -194,7 +213,6 @@ const steps = [
   { max: 1.01, at: 0.90, tag: "04 · Pâtes & Desserts", title: "Pâtes, Plats Chauds & Desserts", desc: "Spaghetti, linguini, tagliatelles, plats chauds et desserts." }
 ];
 
-// Index 0 = image améliorée de la salle, puis index 1..396 = frame_0001.webp .. frame_0396.webp
 const SCROLL_FRAMES_COUNT = 396;
 const TOTAL_ITEMS = SCROLL_FRAMES_COUNT + 1;
 const images = new Array(TOTAL_ITEMS).fill(null);
@@ -240,7 +258,6 @@ function loadItem(itemIndex, highPriority = false) {
 }
 
 async function preloadGradually() {
-  // Toujours charger et afficher l'image améliorée en priorité absolue
   await loadItem(0, true);
   drawItem(0);
 
@@ -320,8 +337,6 @@ function updateScrollUI() {
     const raw = scrollable > 0 ? (-rect.top) / scrollable : 0;
     const stageProgress = Math.min(Math.max(raw, 0), 1);
 
-    // Tant qu'on est tout en haut (stageProgress <= 0.015), on garde l'image améliorée (index 0)
-    // Ensuite on bascule sur frame_0001.webp (index 1) .. frame_0396.webp (index 396)
     let itemIdx = 0;
     if (stageProgress > 0.015) {
       const remapped = (stageProgress - 0.015) / 0.985;
