@@ -1,0 +1,16 @@
+DOSSIER DES PHOTOS DE LA CARTE
+==============================
+
+1. Mets tes photos ici (format .webp conseillé, 4:3, ~900 px de large, moins de 150 Ko).
+2. Ouvre carte.js : tout en haut, deux listes à compléter.
+
+   CATEGORY_PHOTOS = grande photo de la page de gauche d'une catégorie
+     pizzas: ["plats/pizzas-1.webp", "plats/pizzas-2.webp", "plats/pizzas-3.webp"],
+   (une photo par page de la catégorie, dans l'ordre ; s'il y en a moins, elles se répètent)
+
+   DISH_PHOTOS = petite vignette à côté d'un plat (un clic l'ouvre en grand)
+     "Pizza Burrata": "plats/pizza-burrata.webp",
+   (le nom doit être écrit exactement comme dans la carte)
+
+Pages par catégorie : Bruschettas 1 · Antipasti 2 · Panuozzo 1 · Risotto 1 · Pizzas 3 · Plats chauds 1 · Pâtes 3 · Boissons 2 · Desserts 1
+Sans photo, la page affiche un panneau bordeaux avec le nom de la catégorie.
