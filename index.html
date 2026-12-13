@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>La Madrina — Restaurant Italien à Nouasseur, Casablanca</title>
+  <meta name="description" content="La Madrina, restaurant italien à Nouasseur (Casablanca) : pizzas, pâtes, risottos et desserts. Ouvert tous les jours de 12h00 à 23h30." />
+  <link rel="stylesheet" href="style.css?v=4" />
+  <link rel="stylesheet" href="carte.css?v=1" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+  <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
+
+  <header class="site-header liquid-glass" id="siteHeader">
+    <div class="header-inner">
+      <a href="#" class="logo" aria-label="Accueil La Madrina">
+        <span class="logo-badge">
+          <img src="logo-madrina.jpg" alt="Logo La Madrina Restaurant" class="logo-img" onerror="this.style.display='none'" />
+        </span>
+        <span>La Madrina</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Navigation principale">
+        <a href="#scroll-experience">Expérience</a>
+        <a href="#menu-section">La Carte</a>
+        <a href="#contact-section">Infos &amp; Réservation</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn-icon liquid-glass" id="themeToggle" aria-label="Changer le thème sombre ou clair">🌓</button>
+        <button type="button" class="btn-small" id="printMenuBtn">Imprimer carte</button>
+        <button type="button" class="burger" id="burgerBtn" aria-label="Ouvrir le menu mobile" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="nav-mobile" id="mobileNav">
+      <a href="#scroll-experience">Expérience</a>
+      <a href="#menu-section">La Carte</a>
+      <a href="#contact-section">Infos &amp; Réservation</a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Section Scroll + Canvas -->
+    <section class="scroll-stage-wrapper" id="scroll-experience">
+      <div class="sticky-stage">
+        <div class="stage-grid">
+          <div class="vertical-frame">
+            <canvas id="dishCanvas" width="720" height="1280" role="img" aria-label="Séquence visuelle de la salle et des plats de La Madrina"></canvas>
+
+            <!-- Texte sur la vidéo (mobile uniquement) -->
+            <div class="stage-overlay-mobile" id="stageCaption">
+              <span class="step-tag" id="stageTag">01 · L'ambiance</span>
+              <h1 id="stageTitle">Bienvenue à La Madrina</h1>
+              <p id="stageDesc">Nouasseur, Casablanca · Ouvert tous les jours de 12h00 à 23h30.</p>
+              <span class="scroll-hint">Faites défiler ↓</span>
+            </div>
+          </div>
+
+          <!-- Texte à côté de la vidéo (PC), sans carte -->
+          <div class="stage-side-panel">
+            <p class="place-line">Nouasseur, Casablanca · 12h00 – 23h30</p>
+            <span class="step-tag" id="sideTag">01 · L'ambiance</span>
+            <h2 id="sideTitle">Bienvenue à La Madrina</h2>
+            <p class="side-desc" id="sideDesc">Coin italien cosy au cœur de Nouasseur. Faites défiler doucement pour découvrir la salle et les plats de la carte.</p>
+
+            <div class="step-progress" id="stepProgress" role="progressbar" aria-label="Progression de la visite" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1">
+              <div class="segs"><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span></div>
+              <span class="step-count" id="stepCount">01 / 04</span>
+            </div>
+
+            <div class="panel-actions">
+              <a href="#contact-section" class="btn-primary">Réserver une table</a>
+              <a href="#menu-section" class="btn-ghost">Voir la carte</a>
+            </div>
+            <span class="scroll-hint">Faites défiler ↓</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- La Carte : classeur interactif -->
+    <section class="section container" id="menu-section">
+      <div class="section-head menu-head">
+        <div>
+          <p class="eyebrow">Cuisine italienne · dépense moyenne 50–100 DH</p>
+          <h2>La Carte de La Madrina</h2>
+        </div>
+
+        <div class="search-box liquid-glass">
+          <label for="menuSearch" class="sr-only">Rechercher un plat</label>
+          <input type="search" id="menuSearch" placeholder="Rechercher un plat ou ingrédient…" />
+          <button type="button" id="clearSearch" aria-label="Effacer la recherche">✕</button>
+        </div>
+      </div>
+
+      <div class="carte" id="carte" role="region" aria-label="La carte du restaurant, à feuilleter" tabindex="0"></div>
+      <noscript><p>Activez JavaScript pour feuilleter la carte.</p></noscript>
+    </section>
+
+    <!-- Contact & Réservation -->
+    <section class="section container" id="contact-section">
+      <div class="contact-layout">
+        <div class="liquid-glass contact-info">
+          <p class="eyebrow">Informations pratiques</p>
+          <h2>La Madrina — Nouasseur</h2>
+          <p>Ouvert tous les jours (lun–dim) de <strong>12h00 à 23h30</strong>.</p>
+
+          <div class="copy-row">
+            <span id="addressText">Résidence La Perle 4, Immeuble 2, Nouasseur, Casablanca, Maroc</span>
+            <button type="button" class="btn-small" data-copy="#addressText">Copier</button>
+          </div>
+          <div class="copy-row">
+            <span id="hoursText">12:00 – 23:30 (Tous les jours)</span>
+            <button type="button" class="btn-small" data-copy="#hoursText">Copier</button>
+          </div>
+        </div>
+
+        <form class="liquid-glass booking-form" id="bookingForm" novalidate>
+          <h2>Réserver une table</h2>
+          <div class="field">
+            <label for="clientName">Nom complet *</label>
+            <input type="text" id="clientName" name="name" required autocomplete="name" placeholder="Ex. Youssef Alami" />
+          </div>
+
+          <div class="field">
+            <label for="clientContact">Téléphone ou e-mail *</label>
+            <input type="text" id="clientContact" name="contact" required autocomplete="email" placeholder="06 XX XX XX XX ou nom@exemple.com" />
+          </div>
+
+          <div class="field">
+            <label for="clientNote">Précision (horaire souhaité ou message)</label>
+            <textarea id="clientNote" name="note" rows="2" placeholder="Optionnel"></textarea>
+          </div>
+
+          <label class="checkbox-row">
+            <input type="checkbox" id="acceptLegal" required />
+            <span>J'accepte la <button type="button" class="link-btn" data-open-legal>politique de confidentialité</button> pour le traitement de ma demande.</span>
+          </label>
+
+          <div class="form-feedback error-msg" id="formError" role="alert"></div>
+          <div class="form-feedback success-msg" id="formSuccess" role="status"></div>
+
+          <button type="submit" class="btn-primary" id="submitBtn">Envoyer la demande</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <div class="footer-brand">
+      <span class="logo-badge logo-badge--sm">
+        <img src="logo-madrina.jpg" alt="Logo La Madrina" class="footer-logo-img" onerror="this.style.display='none'" />
+      </span>
+      <p>La Madrina · Nouasseur, Casablanca · Mis à jour le <span id="lastUpdated"></span></p>
+    </div>
+    <div class="footer-links">
+      <button type="button" class="link-btn" data-open-legal>Mentions légales &amp; confidentialité</button>
+    </div>
+  </footer>
+
+  <!-- Mentions légales (ouvertes depuis le pied de page) -->
+  <dialog class="legal-dialog liquid-glass" id="legalDialog" aria-labelledby="legalTitle">
+    <h2 id="legalTitle">Mentions légales &amp; confidentialité</h2>
+    <h3>Établissement</h3>
+    <p>La Madrina — Résidence La Perle 4, Immeuble 2, Nouasseur, Casablanca, Maroc.</p>
+    <h3>Données personnelles</h3>
+    <p>Seules les informations que vous saisissez dans le formulaire de réservation (nom, téléphone ou e-mail, message) sont utilisées, uniquement pour répondre à votre demande. Elles ne sont ni revendues ni utilisées à d'autres fins. Conformément à la loi n° 09-08, vous pouvez demander l'accès, la rectification ou la suppression de vos données en contactant l'établissement.</p>
+    <h3>Cookies &amp; stockage local</h3>
+    <p>Ce site n'utilise ni cookies de suivi, ni outil de mesure d'audience, ni publicité. Votre navigateur conserve seulement votre choix de thème (sombre ou clair).</p>
+    <h3>Tarifs &amp; visuels</h3>
+    <p>Les plats, disponibilités et tarifs (certains sont indicatifs, signalés par « ~ ») peuvent évoluer. Les visuels appartiennent à leurs ayants droit.</p>
+    <button type="button" class="btn-primary" id="closeLegal">Fermer</button>
+  </dialog>
+
+  <div class="floating-controls">
+    <button type="button" class="float-btn top-btn liquid-glass" id="backToTop" aria-label="Retour en haut de la page">↑</button>
+    <a href="#contact-section" class="float-btn wa-btn">Réserver</a>
+  </div>
+
+  <script src="script.js?v=4"></script>
+  <script src="carte.js?v=1"></script>
+</body>
+</html>
