@@ -272,15 +272,17 @@ body {
 }
 
 .stage-side-panel h2 {
-  font-size: clamp(2.2rem, 4.4vw, 4.2rem);
-  line-height: 1.08;
-  letter-spacing: -0.02em;
+  font-size: clamp(1.45rem, 2.3vw, 2.15rem);
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: -0.01em;
 }
 
 .side-desc {
   color: var(--muted);
-  font-size: 1.1rem;
-  max-width: 46ch;
+  font-size: 0.98rem;
+  line-height: 1.55;
+  max-width: 44ch;
 }
 
 .step-tag {
@@ -332,9 +334,17 @@ body {
 }
 
 .scroll-hint {
-  font-size: 0.85rem;
-  color: var(--muted);
-  letter-spacing: 0.06em;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--accent);
+  background: rgba(254, 205, 0, 0.12);
+  border: 1px solid rgba(254, 205, 0, 0.35);
+  padding: 6px 12px;
+  border-radius: 999px;
+  letter-spacing: 0.03em;
   animation: hint 1.8s ease-in-out infinite;
   transition: opacity 0.3s ease;
 }
@@ -806,9 +816,11 @@ html[data-theme="light"] .error-msg {
     margin-top: 6px;
   }
   .stage-overlay-mobile .scroll-hint {
-    display: inline-block;
-    margin-top: 12px;
-    color: rgba(255, 239, 239, 0.8);
+    display: inline-flex;
+    margin-top: 10px;
+    background: rgba(67, 1, 7, 0.72);
+    color: #FECD00;
+    border-color: rgba(254, 205, 0, 0.55);
   }
 
   .menu-list {
@@ -842,3 +854,6 @@ html[data-theme="light"] .error-msg {
     color: #000;
   }
 }
+```[cite: 12]
+
+Une fois `sommaire.jpg`, `carte.js`, `script.js` et `style.css` envoyés sur GitHub, fais `Ctrl + F5` (ou `Ctrl + Shift + R`) pour voir les changements. Tu veux qu'on passe ensuite à la préparation de ton compte dédié et de ton message pour La Madrina ?
